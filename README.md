@@ -3,11 +3,11 @@
 [![Hardware: OAK-D + RTK](https://img.shields.io/badge/Hardware-OAK--D%20%7C%20RTK--GNSS-0A84FF?style=flat)](https://luxonis.com/)
 [![Status: Active](https://img.shields.io/badge/Status-Active-success.svg?style=flat)](https://github.com/)
 
-# 🚜 StereoYieldPredictor (SYP) 🌿
+# 🚜 ForageYieldVision (FYV) 🌿
 
 ### *Autonomous Real-Time Canopy Height & Biomass Yield Mapping with OAK-D & RTK GNSS*
 
-Welcome to **StereoYieldPredictor**! 👋
+Welcome to **ForageYieldVision**! 👋
 
 Ever wondered how much forage or biomass is standing in your pasture or research plot *right now*, without doing tedious, destructive clip-and-weigh sampling?
 
@@ -119,7 +119,7 @@ To avoid saving thousands of redundant images if the rover gets stuck or pauses:
 ## 📦 What's Inside the Box?
 
 ```
-StereoYieldPredictor/
+ForageYieldVision/
 ├── config.py                 # DepthAI, camera resolution & RTK TCP network settings
 ├── biomass_config.py         # Agronomic constants, ROI dimensions & logging modes
 ├── main.py                   # Main run script (Dashboard, ROI math, Dual CSV logger)
@@ -136,8 +136,8 @@ StereoYieldPredictor/
 ### 1. Clone the Repo
 
 ```
-git clone https://github.com/jasanmolsingh/StereoYieldPredictor.git
-cd StereoYieldPredictor
+git clone https://github.com/jasanmolsingh/ForageYieldVision.git
+cd ForageYieldVision
 
 ```
 
