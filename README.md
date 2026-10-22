@@ -20,16 +20,12 @@ Imagine driving a rover down a field. In real time, the onboard system:
 
 3. 📏 **Computes Canopy Height in Centimeters**: Subtracts depth distance from your calibrated camera mount height datum ($124.83\text{ cm}$).
 
-4. ⚖️ **Predicts Dry Matter / Fresh Yield Rate**: Converts height directly into biomass yield using an empirical regression equation:
+4. ⚖️ **Predicts Forage Yield Rate**: Converts height directly into biomass yield using an empirical regression equation:
    
-
-   $$
-   \text{Yield } (\text{kg/ha}) = \text{Crop Height } (\text{cm}) \times 60.61
-   $$
-
 5. 🗺️ **Draws Live Geospatial Field Maps**: Plots every footprint as an oriented rectangular box with an auto-ranging **Turbo** color scale.
 
-6. 🎯 **Prevents "Phantom Double-Counting"**: Accumulates yield and logs clean dataset images **only when the rover moves forward by at least one footprint (**$0.762\text{ m}$**)**, completely ignoring GPS drift when stopped at row ends.
+6. 🎯 **Prevents "Phantom Double-Counting"**: Accumulates yield and logs clean dataset images **only when the rover moves forward by at least one footprint, completely ignoring GPS drift when stopped at row ends.
+
 
 ## 🖥️ What Does the Live Dashboard Look Like?
 
@@ -56,7 +52,7 @@ When you run the pipeline in the field, you get a unified **1280×720 Mission Co
 
 * **Pane 1**: Crisp RGB feed showing exactly where your ROI grid sits on the canopy.
 
-* **Pane 2**: High-contrast Turbo depth map (blacking out unmeasured pixels/sky).
+* **Pane 2**: High-contrast Turbo depth map (blacking out unmeasured pixels).
 
 * **Pane 3**: Top-down field trajectory showing **true-to-scale physical boxes** ($0.762\text{ m} \times 0.6858\text{ m}$) colored dynamically by crop height.
 
@@ -96,7 +92,7 @@ A_\text{ROI} = 0.762\text{ m} \times 0.6858\text{ m} = 0.5226\text{ m}^2
 $$
 
 $$
-\text{Yield Rate } [\text{kg/ha}] = h_\text{crop} \times 60.61
+\text{Yield Rate } [\text{kg/ha}] = h_\text{crop} \times coefficient
 $$
 
 $$
@@ -108,18 +104,12 @@ $$
 To avoid saving thousands of redundant images if the rover gets stuck or pauses:
 
 * Step distance is calculated via local flat-earth geodesic projection:
-  
 
-  $$
-  \Delta d = \sqrt{\Delta X_\text{East}^2 + \Delta Y_\text{North}^2}
-  $$
+ $$ \Delta d = \sqrt{\Delta X_\text{East}^2 + \Delta X_\text{North}^2} $$
 
 * Yield is added to the session total and images are saved to disk **only if**:
   
-
-  $$
-  \Delta d \ge 0.762\text{ m} \quad \text{AND} \quad \text{Rover Speed } \ge 0.05\text{ m/s}
-  $$
+ $$ \Delta d \ge 0.762\text{ m} \quad \text{AND} \quad \text{Rover Speed } \ge 0.05\text{ m/s} $$
 
 ## 📦 What's Inside the Box?
 
@@ -141,7 +131,7 @@ StereoYieldPredictor/
 ### 1. Clone the Repo
 
 ```
-git clone https://github.com/your-username/StereoYieldPredictor.git
+git clone https://github.com/jasanmolsingh/StereoYieldPredictor.git
 cd StereoYieldPredictor
 
 ```
@@ -178,10 +168,10 @@ Open `biomass_config.py` and double-check your rig's dimensions:
 
 ```
 # 1. Height from camera lens to firm soil ground plane (cm)
-CAMERA_MOUNT_HEIGHT_CM = 124.83
+CAMERA_MOUNT_HEIGHT_CM = 124.83 # or whatever is your mounting height (calibrate by running the script on flat ground)
 
 # 2. Yield equation coefficient (kg/ha per cm height)
-YIELD_COEFFICIENT = 60.61
+YIELD_COEFFICIENT = coefficient (refer to the author's publication, or come up with your own equation)
 
 # 3. Physical ROI ground dimensions (Length along travel, Width across swath)
 ROI_LENGTH_M = 0.762   # 2'6"
@@ -277,3 +267,5 @@ Got ideas for new biomass regression models, multi-camera fusion, or IMU motion 
 Feel free to open an **Issue** or submit a **Pull Request**!
 
 Happy field robotics and precision farming! 🌾🤖
+
+
