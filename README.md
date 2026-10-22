@@ -122,7 +122,7 @@ To avoid saving thousands of redundant images if the rover gets stuck or pauses:
 ForageYieldVision/
 ├── config.py                 # DepthAI, camera resolution & RTK TCP network settings
 ├── biomass_config.py         # Agronomic constants, ROI dimensions & logging modes
-├── StereoYieldEstimationGUI_V2.py                   # Main run script (Dashboard, ROI math, Dual CSV logger)
+├── ForageYieldVisionGUI_V2.py                   # Main run script (Dashboard, ROI math, Dual CSV logger)
 ├── convert_depth_to_turbo.py # Standalone batch utility to colorize raw 16-bit depth PNGs
 └── requirements.txt          # Python dependencies
 
@@ -200,7 +200,7 @@ PORT = 9003            # Port streaming NMEA/ASCII coordinates
 Make sure your OAK-D is plugged into a **USB 3.0 port** (blue port) and your RTK stream is live.
 
 ```
-python StereoYieldEstimationGUI_V2.py
+python ForageYieldVisionGUI_V2.py
 
 ```
 
