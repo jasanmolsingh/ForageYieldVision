@@ -273,4 +273,30 @@ Feel free to open an **Issue** or submit a **Pull Request**!
 
 Happy field robotics and precision farming! 🌾🤖
 
+---
+
+# 👨‍💻 Author
+
+Jasanmol Singh  
+Ph.D. Candidate | Clemson University  
+
+Email: jasanms@clemson.edu  
+Website: [https://sites.google.com/view/jasanmolsingh/about](https://sites.google.com/view/jasanmolsingh/about)  
+
+---
+
+# 🙏 Acknowledgements
+
+The research work and data collection for this project was conducted in the KAMS Lab (Dept. of Agricultural Sciences, Clemson University).
+
+KAMS Lab ([https://bulent931.wixsite.com/bulent/kams-lab](https://bulent931.wixsite.com/bulent/kams-lab))
+
+
+---
+
+# ⭐ If This Helped You…
+
+Give the repo a star ⭐. It helps other researchers discover it!
+
+If you use or build upon this repo in your research, please don't forget to cite it!
 
