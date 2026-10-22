@@ -1,3 +1,8 @@
+[![Python 3.10 | 3.11 | 3.12](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
+[![DepthAI 2.29.0](https://img.shields.io/badge/DepthAI-v2.29.0-FF6B35?style=flat&logo=luxonis&logoColor=white)](https://docs.luxonis.com/)
+[![Hardware: OAK-D + RTK](https://img.shields.io/badge/Hardware-OAK--D%20%7C%20RTK--GNSS-0A84FF?style=flat)](https://luxonis.com/)
+[![Status: Active](https://img.shields.io/badge/Status-Active-success.svg?style=flat)](https://github.com/)
+
 # 🚜 StereoYieldPredictor (SYP) 🌿
 
 ### *Autonomous Real-Time Canopy Height & Biomass Yield Mapping with OAK-D & RTK GNSS*
